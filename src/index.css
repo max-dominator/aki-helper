@@ -1,0 +1,313 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: "Newsreader", Georgia, Cambria, serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  color-scheme: light;
+  --bg: #ffffff;
+  --surface: #f7f7f5;
+  --surface-hover: #f1f1ed;
+  --border: #e6e6e2;
+  --border-strong: #cfcfc8;
+
+  --ink: #111110;
+  --ink-secondary: #5a5a54;
+  --ink-muted: #8a8a82;
+  --placeholder: #a4a49c;
+
+  --btn-bg: #111110;
+  --btn-fg: #ffffff;
+  --btn-hover: #292926;
+
+  --ok: #157347;
+  --ok-soft: #eef7f2;
+  --warn: #a16207;
+  --warn-soft: #fbf5e4;
+  --err: #b91c1c;
+  --err-soft: #fcf0f0;
+  --accent: #1d4ed8;
+  --accent-soft: #eff4ff;
+
+  --scrim: rgba(17, 17, 16, 0.36);
+  --header-bg: rgba(255, 255, 255, 0.88);
+  --sheet-shadow: 0 1px 2px rgba(17, 17, 16, 0.04), 0 8px 24px -18px rgba(17, 17, 16, 0.18);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #111110;
+  --surface: #181816;
+  --surface-hover: #21211e;
+  --border: #2a2a26;
+  --border-strong: #3d3d37;
+
+  --ink: #f3f3ef;
+  --ink-secondary: #a8a89f;
+  --ink-muted: #76766e;
+  --placeholder: #5c5c55;
+
+  --btn-bg: #f3f3ef;
+  --btn-fg: #111110;
+  --btn-hover: #ffffff;
+
+  --ok: #4fc284;
+  --ok-soft: rgba(79, 194, 132, 0.12);
+  --warn: #e5b54d;
+  --warn-soft: rgba(229, 181, 77, 0.12);
+  --err: #ee7870;
+  --err-soft: rgba(238, 120, 112, 0.12);
+  --accent: #7da2f7;
+  --accent-soft: rgba(125, 162, 247, 0.12);
+
+  --scrim: rgba(0, 0, 0, 0.62);
+  --header-bg: rgba(17, 17, 16, 0.88);
+  --sheet-shadow: 0 1px 2px rgba(0, 0, 0, 0.28), 0 12px 32px -20px rgba(0, 0, 0, 0.68);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  overflow-y: auto;
+  overflow-x: clip;
+  -webkit-overflow-scrolling: touch;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  min-height: 100dvh;
+  margin: 0;
+  overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  touch-action: manipulation;
+}
+
+/* Subtle inline underlines for quoted spans */
+.mark-confirmed {
+  border-bottom: 1.5px solid color-mix(in srgb, var(--ok) 45%, transparent);
+  padding-bottom: 1px;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.mark-confirmed:hover,
+.mark-confirmed.is-active {
+  background-color: var(--ok-soft);
+  border-bottom-color: var(--ok);
+  border-radius: 2px;
+}
+
+.mark-unclear {
+  border-bottom: 1.5px dashed color-mix(in srgb, var(--warn) 55%, transparent);
+  padding-bottom: 1px;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.mark-unclear:hover,
+.mark-unclear.is-active {
+  background-color: var(--warn-soft);
+  border-bottom-color: var(--warn);
+  border-radius: 2px;
+}
+
+/* Scrollbar styling */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.safe-pt {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.safe-pb {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom, 0px));
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+}
+
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+}
+
+.print-only {
+  display: none;
+}
+
+@keyframes rulerSweep {
+  0% {
+    transform: translateY(-8px);
+    opacity: 0;
+  }
+
+  15% {
+    opacity: 1;
+  }
+
+  85% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(100vh);
+    opacity: 0;
+  }
+}
+
+.animate-ruler-sweep {
+  animation: rulerSweep 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Hover sheen on primary buttons */
+.btn-sheen {
+  position: relative;
+  overflow: hidden;
+}
+.btn-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.24) 48%,
+    rgba(255, 255, 255, 0.06) 62%,
+    transparent 80%
+  );
+  transform: translateX(-120%);
+  transition: transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+:root[data-theme="dark"] .btn-sheen::after {
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(17, 17, 16, 0.14) 50%,
+    transparent 78%
+  );
+}
+.btn-sheen:hover::after {
+  transform: translateX(120%);
+}
+
+/* Animated border accent when composer is focused or analyzing */
+@property --glow-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+@keyframes borderSpin {
+  to {
+    --glow-angle: 360deg;
+  }
+}
+.composer-frame {
+  position: relative;
+}
+.composer-frame::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: 1rem;
+  padding: 1px;
+  background: conic-gradient(
+    from var(--glow-angle),
+    transparent 0deg,
+    color-mix(in srgb, var(--accent) 52%, transparent) 55deg,
+    transparent 125deg,
+    color-mix(in srgb, var(--ok) 32%, transparent) 220deg,
+    transparent 295deg
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 320ms ease;
+  pointer-events: none;
+}
+.composer-frame:focus-within::before,
+.composer-frame.is-analyzing::before {
+  opacity: 1;
+  animation: borderSpin 5.5s linear infinite;
+}
+
+/* Shimmer on the clarity progress bar */
+@keyframes barShimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+.progress-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+.progress-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.48), transparent);
+  animation: barShimmer 2.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ruler-sweep,
+  .composer-frame::before,
+  .progress-shimmer::after {
+    animation: none !important;
+  }
+  .btn-sheen::after {
+    display: none;
+  }
+}
